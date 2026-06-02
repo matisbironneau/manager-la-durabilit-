@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manager la Durabilité — Conseil Stratégique</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --forest:    #1A3C34;
+    --deep:      #0E2420;
+    --mid:       #2D6A4F;
+    --light:     #52B788;
+    --pale:      #95D5B2;
+    --cream:     #F7F4EE;
+    --paper:     #FDFBF7;
+    --gold:      #C8963E;
+    --gold-lt:   #F0D9A8;
+    --ink:       #1A2E25;
+    --muted:     #5A7A6E;
+    --border:    rgba(26,60,52,0.12);
+    --shadow:    0 4px 32px rgba(26,60,52,0.10);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw; height: 64px;
+    background: rgba(253,251,247,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; font-weight: 600; color: var(--forest);
+    text-decoration: none; letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 400; color: var(--muted);
+    text-decoration: none; letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--forest); }
+  .nav-cta {
+    font-size: 13px; font-weight: 500; padding: 8px 20px;
+    background: var(--forest); color: #fff;
+    border: none; border-radius: 4px; cursor: pointer;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--mid); }
+
+  /* ─── HERO ────────────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 5vw 60px;
+    background: var(--forest);
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-circle {
+    position: absolute; border-radius: 50%;
+    background: rgba(82,183,136,0.08);
+    pointer-events: none;
+  }
+  .hero-text { position: relative; z-index: 2; }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--pale);
+    border: 0.5px solid rgba(149,213,178,0.4);
+    padding: 5px 14px; border-radius: 2px; margin-bottom: 28px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 62px);
+    font-weight: 700; line-height: 1.1; color: #fff;
+    letter-spacing: -0.03em; margin-bottom: 24px;
+  }
+  .hero-title em { color: var(--pale); font-style: italic; }
+  .hero-subtitle {
+    font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.72);
+    max-width: 420px; line-height: 1.75; margin-bottom: 40px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 13px 28px; font-size: 14px; font-weight: 500;
+    background: var(--light); color: var(--forest);
+    border: none; border-radius: 4px; cursor: pointer;
+    text-decoration: none; transition: all 0.2s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--pale); }
+  .btn-ghost {
+    padding: 13px 28px; font-size: 14px; font-weight: 400;
+    background: transparent; color: rgba(255,255,255,0.8);
+    border: 0.5px solid rgba(255,255,255,0.3); border-radius: 4px;
+    cursor: pointer; text-decoration: none; transition: all 0.2s; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.7); color: #fff; }
+
+  .hero-stats {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; gap: 20px;
+    padding-left: 5vw;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.05);
+    border: 0.5px solid rgba(255,255,255,0.12);
+    border-radius: 8px; padding: 24px 28px;
+    transition: background 0.2s;
+  }
+  .stat-card:hover { background: rgba(255,255,255,0.09); }
+  .stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px; font-weight: 700; color: var(--gold-lt);
+    line-height: 1; margin-bottom: 6px;
+  }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.65); font-weight: 300; }
+  .stat-src { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 4px; font-style: italic; }
+
+  /* ─── SECTION WRAPPER ─────────────────────────────── */
+  .section { padding: 96px 5vw; }
+  .section-alt { background: var(--cream); }
+  .section-dark { background: var(--forest); }
+
+  .section-eyebrow {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--light);
+    margin-bottom: 12px;
+  }
+  .section-dark .section-eyebrow { color: var(--pale); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 600; line-height: 1.2; color: var(--forest);
+    letter-spacing: -0.02em; margin-bottom: 16px;
+  }
+  .section-dark .section-title { color: #fff; }
+  .section-lead {
+    font-size: 16px; color: var(--muted); max-width: 560px;
+    line-height: 1.75; margin-bottom: 52px;
+  }
+  .section-dark .section-lead { color: rgba(255,255,255,0.6); }
+
+  /* ─── DEFINITIONS ─────────────────────────────────── */
+  .def-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .def-panel {
+    padding: 48px 44px; background: #fff;
+    border: 0.5px solid var(--border);
+  }
+  .def-panel:first-child { border-radius: 8px 0 0 8px; }
+  .def-panel:last-child { border-radius: 0 8px 8px 0; }
+  .def-icon {
+    width: 48px; height: 48px; border-radius: 8px;
+    background: var(--forest); display: flex; align-items: center;
+    justify-content: center; font-size: 20px; margin-bottom: 20px;
+  }
+  .def-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 600; color: var(--forest);
+    margin-bottom: 14px;
+  }
+  .def-text { font-size: 14px; color: var(--muted); line-height: 1.75; margin-bottom: 20px; }
+  .def-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    font-size: 12px; padding: 5px 12px; border-radius: 2px;
+    background: var(--cream); color: var(--forest);
+    border: 0.5px solid var(--border); font-weight: 400;
+  }
+  .pill-green { background: rgba(82,183,136,0.1); border-color: rgba(82,183,136,0.3); color: var(--mid); }
+
+  /* ─── 3P VISUAL ───────────────────────────────────── */
+  .triple-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    margin-top: 48px;
+  }
+  .triple-card {
+    padding: 40px 32px; position: relative; overflow: hidden;
+  }
+  .triple-card.people { background: var(--forest); }
+  .triple-card.planet { background: var(--mid); }
+  .triple-card.profit { background: var(--deep); }
+  .triple-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px; font-weight: 700; color: rgba(255,255,255,0.07);
+    position: absolute; top: -10px; right: 16px; line-height: 1;
+    pointer-events: none;
+  }
+  .triple-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px; font-weight: 700; color: var(--gold-lt);
+    line-height: 1; margin-bottom: 8px;
+  }
+  .triple-word {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--pale);
+    margin-bottom: 16px;
+  }
+  .triple-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 600; color: #fff;
+    margin-bottom: 12px;
+  }
+  .triple-items { list-style: none; }
+  .triple-items li {
+    font-size: 13px; color: rgba(255,255,255,0.65);
+    padding: 4px 0; border-bottom: 0.5px solid rgba(255,255,255,0.08);
+  }
+  .triple-items li:last-child { border-bottom: none; }
+  .triple-items li::before { content: "—  "; color: var(--pale); }
+
+  /* ─── CONTEXTE / PRESSIONS ────────────────────────── */
+  .pressure-list { display: flex; flex-direction: column; gap: 2px; margin-top: 48px; }
+  .pressure-row {
+    display: grid; grid-template-columns: 240px 1fr auto;
+    align-items: start; gap: 40px;
+    padding: 36px 40px; background: #fff;
+    border: 0.5px solid var(--border);
+    transition: box-shadow 0.2s;
+  }
+  .pressure-row:first-child { border-radius: 8px 8px 0 0; }
+  .pressure-row:last-child { border-radius: 0 0 8px 8px; }
+  .pressure-row:hover { box-shadow: var(--shadow); z-index: 1; }
+  .pressure-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px; color: var(--muted); font-style: italic;
+    margin-bottom: 10px;
+  }
+  .pressure-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 600; color: var(--forest); margin-bottom: 6px;
+  }
+  .pressure-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag-sm {
+    font-size: 11px; padding: 3px 9px; border-radius: 2px;
+    background: var(--cream); color: var(--muted);
+    border: 0.5px solid var(--border);
+  }
+  .pressure-body { font-size: 14px; color: var(--muted); line-height: 1.75; }
+  .pressure-stat {
+    text-align: right; min-width: 180px;
+  }
+  .pressure-stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 700; color: var(--gold);
+    line-height: 1; margin-bottom: 4px;
+  }
+  .pressure-stat-label { font-size: 11px; color: var(--muted); line-height: 1.5; }
+  .pressure-stat-src { font-size: 10px; color: #aaa; font-style: italic; margin-top: 4px; }
+
+  /* ─── MÉTHODE ─────────────────────────────────────── */
+  .method-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2px; margin-top: 48px;
+  }
+  .method-card {
+    background: #fff; border: 0.5px solid var(--border);
+    padding: 36px 28px; position: relative; overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .method-card:first-child { border-radius: 8px 0 0 8px; }
+  .method-card:last-child { border-radius: 0 8px 8px 0; }
+  .method-card:hover { box-shadow: var(--shadow); z-index: 1; }
+  .method-step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px; font-weight: 700; color: var(--cream);
+    position: absolute; top: -8px; right: 12px; line-height: 1;
+    pointer-events: none;
+  }
+  .method-badge {
+    display: inline-block;
+    font-size: 10px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--light);
+    background: rgba(82,183,136,0.1);
+    padding: 4px 10px; border-radius: 2px; margin-bottom: 16px;
+    border: 0.5px solid rgba(82,183,136,0.25);
+  }
+  .method-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px; font-weight: 600; color: var(--forest);
+    margin-bottom: 12px;
+  }
+  .method-body { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+  .method-duration {
+    font-size: 11px; color: var(--muted);
+    border-top: 0.5px solid var(--border); padding-top: 14px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .method-duration::before {
+    content: '';
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--light); flex-shrink: 0;
+  }
+
+  /* ─── DIFFÉRENCIATEURS ────────────────────────────── */
+  .diff-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 20px; margin-top: 48px;
+  }
+  .diff-card {
+    padding: 36px 36px; border: 0.5px solid rgba(255,255,255,0.12);
+    border-radius: 8px; background: rgba(255,255,255,0.04);
+    transition: background 0.2s;
+  }
+  .diff-card:hover { background: rgba(255,255,255,0.07); }
+  .diff-icon {
+    font-size: 28px; margin-bottom: 16px; display: block;
+  }
+  .diff-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 600; color: #fff;
+    margin-bottom: 12px;
+  }
+  .diff-body { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.75; }
+
+  /* ─── CHIFFRES CLÉS ───────────────────────────────── */
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; margin-top: 48px;
+  }
+  .kpi-card {
+    background: #fff; border: 0.5px solid var(--border);
+    padding: 40px 36px;
+  }
+  .kpi-card:first-child { border-radius: 8px 0 0 8px; }
+  .kpi-card:last-child { border-radius: 0 8px 8px 0; }
+  .kpi-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px; font-weight: 700; color: var(--forest);
+    line-height: 1; margin-bottom: 10px;
+  }
+  .kpi-label { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 8px; }
+  .kpi-body { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+  .kpi-src { font-size: 11px; color: #bbb; font-style: italic; }
+
+  /* ─── OUTIL DIAGNOSTIC ────────────────────────────── */
+  .tool-wrap {
+    background: #fff; border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 48px; margin-top: 48px;
+    box-shadow: var(--shadow);
+  }
+  .step-label-t {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--light); margin-bottom: 8px;
+  }
+  .step-title-t {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 600; color: var(--forest); margin-bottom: 18px;
+  }
+  .btn-grid-t { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .opt-btn-t {
+    padding: 9px 18px; font-size: 13px; border-radius: 4px;
+    border: 0.5px solid var(--border); background: var(--paper);
+    color: var(--muted); cursor: pointer; transition: all 0.18s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .opt-btn-t:hover { background: var(--cream); color: var(--forest); }
+  .opt-btn-t.sel { background: var(--forest); border-color: var(--forest); color: #fff; }
+  .cert-btn-t {
+    padding: 7px 15px; font-size: 12px; border-radius: 4px;
+    border: 0.5px solid var(--border); background: var(--paper);
+    color: var(--muted); cursor: pointer; transition: all 0.18s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .cert-btn-t:hover { background: var(--cream); color: var(--forest); }
+  .cert-btn-t.sel { background: var(--mid); border-color: var(--mid); color: #fff; }
+  .cta-btn-t {
+    padding: 13px 32px; font-size: 14px; font-weight: 500;
+    background: var(--forest); color: #fff;
+    border: none; border-radius: 4px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: background 0.2s;
+  }
+  .cta-btn-t:hover { background: var(--mid); }
+  .divider-t { border: none; border-top: 0.5px solid var(--border); margin: 4px 0 24px; }
+  .progress-t { height: 2px; background: var(--cream); border-radius: 2px; margin-bottom: 36px; overflow: hidden; }
+  .progress-fill-t { height: 100%; background: var(--light); border-radius: 2px; transition: width 0.3s; }
+  .res-section { margin-bottom: 28px; }
+  .res-section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 14px;
+    padding-bottom: 8px; border-bottom: 0.5px solid var(--border);
+  }
+  .axis-row { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-bottom: 0.5px solid var(--border); }
+  .axis-row:last-child { border-bottom: none; }
+  .axis-badge {
+    font-size: 10px; font-weight: 500; padding: 3px 9px; border-radius: 2px;
+    white-space: nowrap; flex-shrink: 0; margin-top: 2px; letter-spacing: 0.05em;
+  }
+  .badge-p { background: #FEF2E8; color: #9A4C1F; border: 0.5px solid #F0A878; }
+  .badge-i { background: #FEF8E8; color: #8A5A10; border: 0.5px solid #E8C060; }
+  .badge-o { background: #EDFAF2; color: #1A6640; border: 0.5px solid #6DC891; }
+  .axis-name { font-size: 14px; font-weight: 500; color: var(--forest); margin-bottom: 3px; }
+  .axis-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .price-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 8px; }
+  .price-box {
+    background: var(--cream); border-radius: 6px;
+    padding: 18px 20px; border: 0.5px solid var(--border);
+  }
+  .price-lbl { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .price-figure {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700; color: var(--forest); line-height: 1;
+  }
+  .price-sub { font-size: 11px; color: #aaa; margin-top: 4px; font-style: italic; }
+  .summary-line { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  .sum-pill {
+    font-size: 11px; padding: 4px 12px; border-radius: 2px;
+    background: rgba(82,183,136,0.12); color: var(--mid);
+    border: 0.5px solid rgba(82,183,136,0.3);
+  }
+  .reset-link {
+    font-size: 12px; color: var(--muted); background: none; border: none;
+    cursor: pointer; text-decoration: underline; margin-top: 20px;
+    font-family: 'DM Sans', sans-serif; display: block;
+  }
+  .step-hidden { display: none; }
+  .step-dim { opacity: 0.45; pointer-events: none; }
+
+  /* ─── TARIFS ──────────────────────────────────────── */
+  .tarif-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2px; margin-top: 48px;
+  }
+  .tarif-card {
+    background: #fff; border: 0.5px solid var(--border);
+    padding: 40px 32px; position: relative; overflow: hidden;
+  }
+  .tarif-card:first-child { border-radius: 8px 0 0 8px; }
+  .tarif-card:last-child { border-radius: 0 8px 8px 0; }
+  .tarif-card.featured {
+    background: var(--forest); color: #fff;
+  }
+  .tarif-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 10px;
+  }
+  .tarif-card.featured .tarif-label { color: var(--pale); }
+  .tarif-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 600; color: var(--forest); margin-bottom: 6px;
+  }
+  .tarif-card.featured .tarif-name { color: #fff; }
+  .tarif-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700; color: var(--forest);
+    line-height: 1; margin: 16px 0 6px;
+  }
+  .tarif-card.featured .tarif-price { color: var(--gold-lt); }
+  .tarif-period { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+  .tarif-card.featured .tarif-period { color: rgba(255,255,255,0.55); }
+  .tarif-features { list-style: none; margin-bottom: 28px; }
+  .tarif-features li {
+    font-size: 13px; color: var(--muted); padding: 7px 0;
+    border-bottom: 0.5px solid var(--border);
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .tarif-card.featured .tarif-features li { color: rgba(255,255,255,0.7); border-color: rgba(255,255,255,0.1); }
+  .tarif-features li::before { content: "✓"; color: var(--light); font-weight: 500; flex-shrink: 0; }
+  .tarif-card.featured .tarif-features li::before { color: var(--pale); }
+  .tarif-badge {
+    position: absolute; top: 20px; right: 20px;
+    font-size: 10px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 2px;
+    background: var(--gold); color: var(--deep);
+  }
+  .btn-tarif {
+    display: block; text-align: center; padding: 11px;
+    font-size: 13px; font-weight: 500; border-radius: 4px;
+    border: 0.5px solid var(--border); color: var(--forest);
+    text-decoration: none; transition: all 0.2s;
+    background: var(--cream); cursor: pointer;
+  }
+  .tarif-card.featured .btn-tarif {
+    background: var(--light); color: var(--forest); border-color: var(--light);
+  }
+  .btn-tarif:hover { background: var(--forest); color: #fff; border-color: var(--forest); }
+
+  /* ─── CONTACT ─────────────────────────────────────── */
+  #contact { background: var(--deep); }
+  .contact-wrap {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 14px; }
+  .contact-form input,
+  .contact-form textarea,
+  .contact-form select {
+    width: 100%; padding: 13px 16px; font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    background: rgba(255,255,255,0.07); color: #fff;
+    border: 0.5px solid rgba(255,255,255,0.18); border-radius: 4px;
+    outline: none; transition: border 0.2s;
+    appearance: none;
+  }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: rgba(255,255,255,0.35); }
+  .contact-form input:focus,
+  .contact-form textarea:focus,
+  .contact-form select:focus { border-color: var(--light); }
+  .contact-form select option { background: var(--deep); }
+  .contact-form textarea { resize: vertical; min-height: 110px; }
+  .contact-submit {
+    padding: 13px 28px; font-size: 14px; font-weight: 500;
+    background: var(--light); color: var(--forest);
+    border: none; border-radius: 4px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: background 0.2s;
+  }
+  .contact-submit:hover { background: var(--pale); }
+  .contact-info { color: rgba(255,255,255,0.65); }
+  .contact-info-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 600; color: #fff;
+    margin-bottom: 20px; line-height: 1.25;
+  }
+  .contact-info p { font-size: 14px; line-height: 1.75; margin-bottom: 32px; }
+  .contact-details { display: flex; flex-direction: column; gap: 14px; }
+  .contact-detail { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+  .contact-detail-icon {
+    width: 36px; height: 36px; border-radius: 6px;
+    background: rgba(82,183,136,0.15); border: 0.5px solid rgba(82,183,136,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; flex-shrink: 0;
+  }
+
+  /* ─── FOOTER ──────────────────────────────────────── */
+  footer {
+    background: var(--deep); border-top: 0.5px solid rgba(255,255,255,0.08);
+    padding: 32px 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; color: rgba(255,255,255,0.5);
+  }
+  .footer-note { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+  /* ─── SCROLL REVEAL ───────────────────────────────── */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── RESPONSIVE ──────────────────────────────────── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; padding-top: 90px; }
+    .hero-stats { padding-left: 0; flex-direction: row; flex-wrap: wrap; }
+    .stat-card { flex: 1; min-width: 160px; }
+    .def-grid, .triple-grid, .method-grid, .tarif-grid { grid-template-columns: 1fr; }
+    .def-panel:first-child, .def-panel:last-child,
+    .method-card:first-child, .method-card:last-child,
+    .tarif-card:first-child, .tarif-card:last-child { border-radius: 0; }
+    .pressure-row { grid-template-columns: 1fr; gap: 12px; }
+    .pressure-stat { text-align: left; }
+    .kpi-row { grid-template-columns: 1fr; }
+    .diff-grid { grid-template-columns: 1fr; }
+    .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
+    .nav-links { display: none; }
+    .price-row { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-brand">Durabilité & Stratégie</a>
+  <ul class="nav-links">
+    <li><a href="#definitions">Concepts</a></li>
+    <li><a href="#contexte">Contexte</a></li>
+    <li><a href="#methode">Méthode</a></li>
+    <li><a href="#chiffres">Chiffres clés</a></li>
+    <li><a href="#diagnostic">Diagnostic</a></li>
+    <li><a href="#tarifs">Tarifs</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Prendre contact</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-circle" style="width:600px;height:600px;right:-200px;top:-200px;"></div>
+  <div class="hero-bg-circle" style="width:300px;height:300px;left:-80px;bottom:-80px;"></div>
+
+  <div class="hero-text">
+    <span class="hero-eyebrow">Conseil Stratégique en Durabilité</span>
+    <h1 class="hero-title">Manager la<br><em>Durabilité</em></h1>
+    <p class="hero-subtitle">Transformer vos contraintes réglementaires en avantage compétitif durable. Un accompagnement stratégique sur mesure pour les entreprises industrielles.</p>
+    <div class="hero-btns">
+      <a href="#diagnostic" class="btn-primary">Faire mon diagnostic →</a>
+      <a href="#methode" class="btn-ghost">Découvrir la méthode</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-val">×2</div>
+      <div class="stat-label">plus de chances de croître à +10% de revenus avec l'ESG intégré à la stratégie</div>
+      <div class="stat-src">McKinsey, 2024</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">78%</div>
+      <div class="stat-label">des investisseurs préfèrent les entreprises intégrant la durabilité dans leurs offres</div>
+      <div class="stat-src">PwC Global Investor Survey 2024</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">437 Mds$</div>
+      <div class="stat-label">économisés par an d'ici 2030 grâce à une meilleure efficacité énergétique industrielle</div>
+      <div class="stat-src">Sources agrégées, 2024</div>
+    </div>
+  </div>
+</section>
+
+<!-- DÉFINITIONS -->
+<section id="definitions" class="section">
+  <div class="section-eyebrow reveal">01 — Concepts fondamentaux</div>
+  <h2 class="section-title reveal">Comprendre les termes clés</h2>
+  <p class="section-lead reveal">Avant d'agir, posons les bases. Ces mots sont partout — mais que signifient-ils vraiment pour une entreprise industrielle ?</p>
+
+  <div class="def-grid reveal">
+    <div class="def-panel">
+      <div class="def-icon">🌍</div>
+      <h3 class="def-heading">La Durabilité</h3>
+      <p class="def-text">La durabilité, ce n'est pas simplement "être vert" ou planter des arbres. C'est la capacité d'une organisation à <strong>créer de la valeur sur le long terme</strong> en équilibrant trois dimensions indissociables : environnementale, sociale et économique.</p>
+      <p class="def-text">On parle souvent de RSE ou d'ESG. La durabilité, c'est le socle commun derrière ces acronymes : une vision long terme de la performance.</p>
+      <div class="def-pills">
+        <span class="pill pill-green">🌿 Environnemental</span>
+        <span class="pill pill-green">👥 Social</span>
+        <span class="pill pill-green">💰 Économique</span>
+        <span class="pill">RSE</span>
+        <span class="pill">ESG</span>
+        <span class="pill">Triple Bottom Line</span>
+      </div>
+    </div>
+    <div class="def-panel">
+      <div class="def-icon">⚙️</div>
+      <h3 class="def-heading">Manager la Durabilité</h3>
+      <p class="def-text">La durabilité ne se décrète pas. Elle se <strong>pilote</strong>. Manager la durabilité, c'est la traiter comme on traite la qualité ou la sécurité — avec une méthode, des outils, des responsables et des objectifs clairs.</p>
+      <p class="def-text">Ce n'est pas un projet à part : c'est une dimension de votre gestion globale, intégrée aux décisions du CODIR.</p>
+      <div class="def-pills">
+        <span class="pill">Diagnostiquer</span>
+        <span class="pill">Prioriser</span>
+        <span class="pill">Décider</span>
+        <span class="pill">Mesurer</span>
+        <span class="pill">Embarquer</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Triple Bottom Line -->
+  <div class="triple-grid reveal" style="margin-top:2px;">
+    <div class="triple-card people">
+      <div class="triple-num">P</div>
+      <div class="triple-letter">P</div>
+      <div class="triple-word">People — Personnes</div>
+      <div class="triple-title">Dimension Sociale</div>
+      <ul class="triple-items">
+        <li>Conditions de travail justes</li>
+        <li>Équité & droits humains</li>
+        <li>Attractivité des talents</li>
+        <li>Dialogue social & bien-être</li>
+        <li>Formation & compétences</li>
+      </ul>
+    </div>
+    <div class="triple-card planet">
+      <div class="triple-num">P</div>
+      <div class="triple-letter">P</div>
+      <div class="triple-word">Planet — Planète</div>
+      <div class="triple-title">Dimension Environnementale</div>
+      <ul class="triple-items">
+        <li>Empreinte carbone (scopes 1, 2, 3)</li>
+        <li>Énergie & ressources</li>
+        <li>Biodiversité & sols</li>
+        <li>Déchets & pollution</li>
+        <li>Économie circulaire</li>
+      </ul>
+    </div>
+    <div class="triple-card profit">
+      <div class="triple-num">P</div>
+      <div class="triple-letter">P</div>
+      <div class="triple-word">Profit — Performance</div>
+      <div class="triple-title">Dimension Économique</div>
+      <ul class="triple-items">
+        <li>Rentabilité durable</li>
+        <li>Résilience & compétitivité</li>
+        <li>Valeur partagée</li>
+        <li>Accès aux financements ESG</li>
+        <li>Conformité réglementaire</li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:12px;font-style:italic;">Modèle Triple Bottom Line — John Elkington, 1994. Référence mondiale du management durable.</p>
+</section>
+
+<!-- CONTEXTE -->
+<section id="contexte" class="section section-alt">
+  <div class="section-eyebrow reveal">02 — Pourquoi agir maintenant</div>
+  <h2 class="section-title reveal">Trois pressions qui s'accélèrent</h2>
+  <p class="section-lead reveal">En tant qu'acteur industriel, votre entreprise fait face à des forces convergentes qui rendent l'action non plus optionnelle, mais stratégique.</p>
+
+  <div class="pressure-list">
+    <div class="pressure-row reveal">
+      <div>
+        <div class="pressure-num">Pression 01</div>
+        <div class="pressure-name">Réglementaire</div>
+        <div class="pressure-tags">
+          <span class="tag-sm">CSRD</span>
+          <span class="tag-sm">Taxonomie verte</span>
+          <span class="tag-sm">Devoir de vigilance</span>
+        </div>
+      </div>
+      <div class="pressure-body">Le cadre légal européen se resserre considérablement. La directive CSRD oblige désormais les grandes entreprises industrielles à publier un rapport de durabilité certifiable — et cette obligation descend progressivement vers les sous-traitants et fournisseurs. Ne pas s'y préparer, c'est s'exposer à des risques de non-conformité coûteux et à une perte de marchés publics ou privés.</div>
+      <div class="pressure-stat">
+        <div class="pressure-stat-val">50 000</div>
+        <div class="pressure-stat-label">entreprises concernées par le reporting obligatoire (CSRD) en Europe</div>
+        <div class="pressure-stat-src">Commission européenne</div>
+      </div>
+    </div>
+    <div class="pressure-row reveal">
+      <div>
+        <div class="pressure-num">Pression 02</div>
+        <div class="pressure-name">Marché & Clients</div>
+        <div class="pressure-tags">
+          <span class="tag-sm">Donneurs d'ordre</span>
+          <span class="tag-sm">Appels d'offres</span>
+          <span class="tag-sm">Chaîne de valeur</span>
+        </div>
+      </div>
+      <div class="pressure-body">Vos donneurs d'ordre industriels intègrent des critères ESG dans leurs appels d'offres. Ne pas y répondre, c'est risquer d'être écarté de certains marchés dans les 3 prochaines années. Les investisseurs et banques conditionnent également de plus en plus leurs financements à des critères de durabilité.</div>
+      <div class="pressure-stat">
+        <div class="pressure-stat-val">78%</div>
+        <div class="pressure-stat-label">des investisseurs préfèrent les entreprises intégrant la durabilité</div>
+        <div class="pressure-stat-src">PwC Investor Survey 2024</div>
+      </div>
+    </div>
+    <div class="pressure-row reveal">
+      <div>
+        <div class="pressure-num">Pression 03</div>
+        <div class="pressure-name">Humain & Talents</div>
+        <div class="pressure-tags">
+          <span class="tag-sm">Attractivité RH</span>
+          <span class="tag-sm">Rétention talents</span>
+          <span class="tag-sm">Sens au travail</span>
+        </div>
+      </div>
+      <div class="pressure-body">Vos collaborateurs — et surtout les plus jeunes — veulent donner du sens à leur travail. La durabilité est devenue un levier puissant d'attractivité et de fidélisation des talents. Plus de la moitié des dirigeants reconnaissent que l'activisme interne des employés les encourage à investir davantage sur ces sujets.</div>
+      <div class="pressure-stat">
+        <div class="pressure-stat-val">+50%</div>
+        <div class="pressure-stat-label">des dirigeants constatent une pression interne pour investir en durabilité</div>
+        <div class="pressure-stat-src">Sources agrégées 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTHODE -->
+<section id="methode" class="section">
+  <div class="section-eyebrow reveal">03 — Notre approche</div>
+  <h2 class="section-title reveal">Une méthode en 4 étapes</h2>
+  <p class="section-lead reveal">Un accompagnement stratégique sur mesure, ancré dans les réalités industrielles. De la feuille de route à l'autonomie de vos équipes.</p>
+
+  <div class="method-grid">
+    <div class="method-card reveal">
+      <div class="method-step-num">1</div>
+      <div class="method-badge">Étape 1</div>
+      <h3 class="method-title">Diagnostic Stratégique</h3>
+      <p class="method-body">Cartographie de vos enjeux de durabilité propres à votre secteur, analyse de vos risques et opportunités, benchmark de vos concurrents. Vous savez exactement où vous en êtes et où vous devez aller.</p>
+      <div class="method-duration">Semaines 1 – 2</div>
+    </div>
+    <div class="method-card reveal">
+      <div class="method-step-num">2</div>
+      <div class="method-badge">Étape 2</div>
+      <h3 class="method-title">Co-construction de la Feuille de Route</h3>
+      <p class="method-body">Définition avec vos équipes dirigeantes des priorités, des objectifs mesurables et des actions concrètes. Rien n'est imposé : tout est co-construit pour garantir l'adhésion interne.</p>
+      <div class="method-duration">Semaines 3 – 4</div>
+    </div>
+    <div class="method-card reveal">
+      <div class="method-step-num">3</div>
+      <div class="method-badge">Étape 3</div>
+      <h3 class="method-title">Déploiement & Pilotage</h3>
+      <p class="method-body">Accompagnement opérationnel de la mise en œuvre : indicateurs de suivi, ajustements, coordination des parties prenantes internes. Nous restons à vos côtés tout au long de l'exécution.</p>
+      <div class="method-duration">Mois 2 à 6</div>
+    </div>
+    <div class="method-card reveal">
+      <div class="method-step-num">4</div>
+      <div class="method-badge">Étape 4</div>
+      <h3 class="method-title">Ancrage & Autonomie</h3>
+      <p class="method-body">Mise en place des outils et réflexes internes pour que votre organisation pilote sa durabilité de façon autonome et durable dans le temps. Formation des équipes et transfert de compétences.</p>
+      <div class="method-duration">Mois 6 et au-delà</div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFFÉRENCIATEURS -->
+<section class="section section-dark">
+  <div class="section-eyebrow reveal">04 — Notre ADN</div>
+  <h2 class="section-title reveal">Ce qui nous différencie</h2>
+  <p class="section-lead reveal">Un positionnement unique qui combine rigueur stratégique, ancrage terrain et pédagogie progressive.</p>
+
+  <div class="diff-grid">
+    <div class="diff-card reveal">
+      <span class="diff-icon">🎯</span>
+      <h3 class="diff-title">100% Sur Mesure</h3>
+      <p class="diff-body">Pas de modèle générique copié-collé. Chaque mission est construite autour des réalités industrielles de votre entreprise, de votre secteur et de votre maturité actuelle sur les enjeux ESG.</p>
+    </div>
+    <div class="diff-card reveal">
+      <span class="diff-icon">🔗</span>
+      <h3 class="diff-title">De la Stratégie à l'Opérationnel</h3>
+      <p class="diff-body">De la feuille de route à l'exécution concrète, sans rupture ni perte de sens. Un fil conducteur unique, de la salle du CODIR aux équipes terrain. Aucun consultant externe n'abandonne votre projet à mi-chemin.</p>
+    </div>
+    <div class="diff-card reveal">
+      <span class="diff-icon">👁</span>
+      <h3 class="diff-title">Regard Indépendant</h3>
+      <p class="diff-body">Un regard extérieur et sans conflit d'intérêt. Nous disons ce qu'il faut entendre, pas ce qu'il est confortable d'entendre. Une exigence de vérité qui protège vos intérêts à long terme.</p>
+    </div>
+    <div class="diff-card reveal">
+      <span class="diff-icon">📈</span>
+      <h3 class="diff-title">Pédagogie Progressive</h3>
+      <p class="diff-body">Vos équipes comprennent, adhèrent et agissent. La durabilité devient une culture d'entreprise, pas une contrainte supplémentaire. Un levier puissant d'attractivité et de cohésion interne.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHIFFRES CLÉS -->
+<section id="chiffres" class="section section-alt">
+  <div class="section-eyebrow reveal">05 — Données de référence</div>
+  <h2 class="section-title reveal">Les chiffres qui font décider</h2>
+  <p class="section-lead reveal">Des sources fiables et reconnues qui illustrent l'impact tangible du management de la durabilité sur la performance des entreprises industrielles.</p>
+
+  <div class="kpi-row">
+    <div class="kpi-card reveal">
+      <div class="kpi-val">×2</div>
+      <div class="kpi-label">Croissance accélérée</div>
+      <p class="kpi-body">Les entreprises financièrement performantes ayant intégré les priorités ESG dans leur stratégie de croissance ont deux fois plus de chances de générer une augmentation de +10% de leurs revenus que leurs pairs.</p>
+      <div class="kpi-src">McKinsey Global Institute, 2024</div>
+    </div>
+    <div class="kpi-card reveal">
+      <div class="kpi-val">1/3</div>
+      <div class="kpi-label">Dirigeants constatent une hausse de revenus</div>
+      <p class="kpi-body">Selon la 28e Global CEO Survey de PwC, un chef d'entreprise sur trois déclare que les investissements en durabilité réalisés sur les 5 dernières années ont directement entraîné une augmentation de leurs revenus.</p>
+      <div class="kpi-src">PwC Global CEO Survey 2025</div>
+    </div>
+    <div class="kpi-card reveal">
+      <div class="kpi-val">81%</div>
+      <div class="kpi-label">Des grandes entreprises certifient leur durabilité</div>
+      <p class="kpi-body">En 2024, plus de 5 000 entreprises représentant 81% de la capitalisation boursière mondiale ont fait certifier leurs informations de durabilité par un prestataire externe. La transparence est devenue norme.</p>
+      <div class="kpi-src">OCDE — Rapport mondial durabilité 2025</div>
+    </div>
+  </div>
+
+  <div class="kpi-row" style="margin-top:2px;">
+    <div class="kpi-card reveal">
+      <div class="kpi-val">67%</div>
+      <div class="kpi-label">Des CA ont un comité durabilité</div>
+      <p class="kpi-body">Les deux tiers des entreprises (par capitalisation boursière) étaient dotées d'un comité au niveau du conseil d'administration chargé de superviser les risques liés à la durabilité — contre seulement 53% en 2022.</p>
+      <div class="kpi-src">OCDE — Rapport mondial durabilité 2025</div>
+    </div>
+    <div class="kpi-card reveal">
+      <div class="kpi-val">437Mds</div>
+      <div class="kpi-label">Dollars économisables par an d'ici 2030</div>
+      <p class="kpi-body">Les industries mondiales pourraient économiser 437 milliards de dollars par an d'ici 2030 grâce à une meilleure efficacité énergétique. Un gisement de valeur considérable, directement accessible par un pilotage rigoureux.</p>
+      <div class="kpi-src">Sources agrégées, rapport IEA 2024</div>
+    </div>
+    <div class="kpi-card reveal">
+      <div class="kpi-val">78%</div>
+      <div class="kpi-label">Des investisseurs privilégient l'ESG</div>
+      <p class="kpi-body">Selon la Global Investor Survey 2024 de PwC, 78% des investisseurs considèrent comme plus attractives les entreprises qui intègrent les enjeux de durabilité dans le développement de leurs produits et services.</p>
+      <div class="kpi-src">PwC Global Investor Survey 2024</div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNOSTIC INTERACTIF -->
+<section id="diagnostic" class="section">
+  <div class="section-eyebrow reveal">06 — Outil interactif</div>
+  <h2 class="section-title reveal">Votre diagnostic personnalisé</h2>
+  <p class="section-lead reveal">En 3 étapes, identifiez les axes stratégiques prioritaires pour votre entreprise et obtenez une estimation tarifaire indicative.</p>
+
+  <div class="tool-wrap reveal">
+    <div class="progress-t"><div class="progress-fill-t" id="prog" style="width:0%"></div></div>
+
+    <div id="ts1">
+      <div class="step-label-t">Étape 1 / 3</div>
+      <div class="step-title-t">Quelle est la taille de l'entreprise ?</div>
+      <div class="btn-grid-t">
+        <button class="opt-btn-t" onclick="pickSize('tpe',this)">TPE <span style="font-size:11px;opacity:0.6">— moins de 10 salariés</span></button>
+        <button class="opt-btn-t" onclick="pickSize('pme',this)">PME <span style="font-size:11px;opacity:0.6">— 10 à 249 salariés</span></button>
+        <button class="opt-btn-t" onclick="pickSize('eti',this)">ETI <span style="font-size:11px;opacity:0.6">— 250 à 4 999 salariés</span></button>
+        <button class="opt-btn-t" onclick="pickSize('ge',this)">Grande entreprise <span style="font-size:11px;opacity:0.6">— 5 000+ salariés</span></button>
+      </div>
+    </div>
+
+    <div id="ts2" class="step-hidden">
+      <hr class="divider-t">
+      <div class="step-label-t">Étape 2 / 3</div>
+      <div class="step-title-t">Quel est le secteur d'activité ?</div>
+      <div class="btn-grid-t">
+        <button class="opt-btn-t" onclick="pickSector('industrie_lourde',this)">🏭 Industrie lourde</button>
+        <button class="opt-btn-t" onclick="pickSector('agroalimentaire',this)">🌾 Agroalimentaire</button>
+        <button class="opt-btn-t" onclick="pickSector('chimie',this)">⚗️ Chimie / Pharma</button>
+        <button class="opt-btn-t" onclick="pickSector('automobile',this)">🚗 Automobile</button>
+        <button class="opt-btn-t" onclick="pickSector('btp',this)">🏗️ BTP / Construction</button>
+        <button class="opt-btn-t" onclick="pickSector('textile',this)">👗 Textile / Mode</button>
+        <button class="opt-btn-t" onclick="pickSector('energie',this)">⚡ Énergie / Utilities</button>
+        <button class="opt-btn-t" onclick="pickSector('logistique',this)">🚛 Logistique / Transport</button>
+        <button class="opt-btn-t" onclick="pickSector('high_tech',this)">💻 High-tech / Électronique</button>
+      </div>
+    </div>
+
+    <div id="ts3" class="step-hidden">
+      <hr class="divider-t">
+      <div class="step-label-t">Étape 3 / 3</div>
+      <div class="step-title-t">Quelles certifications l'entreprise possède-t-elle ?</div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">Plusieurs choix possibles</p>
+      <div class="btn-grid-t" id="cert-wrap">
+        <button class="cert-btn-t" onclick="toggleC(this,'iso14001')">ISO 14001</button>
+        <button class="cert-btn-t" onclick="toggleC(this,'iso9001')">ISO 9001</button>
+        <button class="cert-btn-t" onclick="toggleC(this,'iso50001')">ISO 50001</button>
+        <button class="cert-btn-t" onclick="toggleC(this,'iso26000')">ISO 26000</button>
+        <button class="cert-btn-t" onclick="toggleC(this,'bilan_carbone')">Bilan Carbone</button>
+        <button class="cert-btn-t" onclick="toggleC(this,'bcorp')">B Corp</button>
+        <button class="cert-btn-t" onclick="toggleC(this,'ecolabel')">Écolabel européen</button>
+        <button class="cert-btn-t" onclick="toggleC(this,'rse_label')">Label RSE / Lucie</button>
+        <button class="cert-btn-t" onclick="toggleC(this,'aucune')">Aucune certification</button>
+      </div>
+      <button class="cta-btn-t" onclick="showRes()">Voir mon diagnostic →</button>
+    </div>
+
+    <div id="tres" style="display:none;margin-top:32px;"></div>
+  </div>
+</section>
+
+<!-- TARIFS -->
+<section id="tarifs" class="section section-alt">
+  <div class="section-eyebrow reveal">07 — Investissement</div>
+  <h2 class="section-title reveal">Grilles tarifaires indicatives</h2>
+  <p class="section-lead reveal">Des tarifs transparents adaptés à la taille et aux besoins de votre organisation. Chaque mission fait l'objet d'un devis personnalisé.</p>
+
+  <div class="tarif-grid">
+    <div class="tarif-card reveal">
+      <div class="tarif-label">TPE</div>
+      <div class="tarif-name">Primo-Engagement</div>
+      <div class="tarif-price">4 000 €</div>
+      <div class="tarif-period">à partir de — mission 3 à 4 mois</div>
+      <ul class="tarif-features">
+        <li>Diagnostic initial & cartographie</li>
+        <li>3 à 5 axes prioritaires identifiés</li>
+        <li>Plan d'action opérationnel</li>
+        <li>2 ateliers avec la direction</li>
+        <li>TJM : 400–600 €</li>
+      </ul>
+      <a href="#contact" class="btn-tarif">Demander un devis</a>
+    </div>
+    <div class="tarif-card featured reveal">
+      <div class="tarif-badge">Le + demandé</div>
+      <div class="tarif-label">PME</div>
+      <div class="tarif-name">Accompagnement Stratégique</div>
+      <div class="tarif-price">9 000 €</div>
+      <div class="tarif-period">à partir de — mission 4 à 6 mois</div>
+      <ul class="tarif-features">
+        <li>Diagnostic complet + double matérialité</li>
+        <li>Feuille de route stratégique co-construite</li>
+        <li>Tableau de bord KPIs ESG</li>
+        <li>Préparation cascade CSRD fournisseurs</li>
+        <li>Formation des équipes dirigeantes</li>
+        <li>TJM : 600–900 €</li>
+      </ul>
+      <a href="#contact" class="btn-tarif">Demander un devis</a>
+    </div>
+    <div class="tarif-card reveal">
+      <div class="tarif-label">ETI</div>
+      <div class="tarif-name">Transformation Durable</div>
+      <div class="tarif-price">22 000 €</div>
+      <div class="tarif-period">à partir de — mission 6 à 9 mois</div>
+      <ul class="tarif-features">
+        <li>Diagnostic & analyse de matérialité CSRD</li>
+        <li>Stratégie ESG complète + gouvernance</li>
+        <li>Déploiement opérationnel multi-sites</li>
+        <li>Reporting CSRD & taxonomie verte</li>
+        <li>Programme formation & culture interne</li>
+        <li>TJM : 900–1 400 €</li>
+      </ul>
+      <a href="#contact" class="btn-tarif">Demander un devis</a>
+    </div>
+    <div class="tarif-card reveal">
+      <div class="tarif-label">Grande Entreprise</div>
+      <div class="tarif-name">Programme Sur Mesure</div>
+      <div class="tarif-price">55 000 €</div>
+      <div class="tarif-period">à partir de — mission 9 à 12 mois</div>
+      <ul class="tarif-features">
+        <li>Audit complet & benchmark sectoriel</li>
+        <li>Stratégie groupe + filiales</li>
+        <li>Comité ESG & gouvernance CODIR</li>
+        <li>Reporting certifiable CSRD</li>
+        <li>Engagement parties prenantes</li>
+        <li>TJM : 1 400–2 000 €</li>
+      </ul>
+      <a href="#contact" class="btn-tarif">Demander un devis</a>
+    </div>
+  </div>
+
+  <p style="font-size:12px;color:var(--muted);margin-top:20px;font-style:italic;">* Tarifs indicatifs HT. Une remise de 5% par certification ESG déjà obtenue est appliquée. Devis personnalisé sur demande selon périmètre exact.</p>
+
+  <div style="background:#fff;border:0.5px solid var(--border);border-radius:8px;padding:32px 40px;margin-top:36px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;" class="reveal">
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--forest);margin-bottom:6px;">Première étape sans risque</div>
+      <div style="font-size:14px;color:var(--muted);max-width:500px;">Atelier Diagnostic de 2 heures — Gratuit et sans engagement. À l'issue, vous repartez avec une première cartographie de vos enjeux de durabilité, que l'on travaille ensemble ou non.</div>
+    </div>
+    <a href="#contact" class="btn-primary" style="white-space:nowrap;">Réserver l'atelier gratuit →</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section" style="background:var(--deep);">
+  <div class="contact-wrap">
+    <div class="contact-info reveal">
+      <div class="section-eyebrow" style="color:var(--pale);">08 — Parlons-en</div>
+      <h2 class="contact-info-title">Votre longueur d'avance commence ici</h2>
+      <p>La vraie question n'est pas de savoir si votre entreprise doit s'engager dans la durabilité — c'est inévitable. La question, c'est : voulez-vous le faire en subissant, ou en prenant une longueur d'avance ?</p>
+      <div class="contact-details">
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📧</div>
+          <div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:2px;">Email</div>
+            <div style="color:rgba(255,255,255,0.8);font-size:13px;">contact@manager-durabilite.fr</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:2px;">Téléphone</div>
+            <div style="color:rgba(255,255,255,0.8);font-size:13px;">+33 (0)6 59 84 23 94</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:2px;">Localisation</div>
+            <div style="color:rgba(255,255,255,0.8);font-size:13px;">Disponible sur l'ouest de la France</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">🕐</div>
+          <div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:2px;">Réponse sous</div>
+            <div style="color:rgba(255,255,255,0.8);font-size:13px;">24 à 48 heures ouvrées</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#fff;margin-bottom:24px;">Demander un devis ou l'atelier gratuit</div>
+      <div class="contact-form">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <input type="text" placeholder="Prénom">
+          <input type="text" placeholder="Nom">
+        </div>
+        <input type="email" placeholder="Email professionnel">
+        <input type="text" placeholder="Entreprise">
+        <select>
+          <option value="" disabled selected>Taille de l'entreprise</option>
+          <option>TPE — moins de 10 salariés</option>
+          <option>PME — 10 à 249 salariés</option>
+          <option>ETI — 250 à 4 999 salariés</option>
+          <option>Grande entreprise — 5 000+ salariés</option>
+        </select>
+        <select>
+          <option value="" disabled selected>Objet de la demande</option>
+          <option>Atelier diagnostic gratuit (2h)</option>
+          <option>Demande de devis — mission complète</option>
+          <option>Renseignements sur l'offre</option>
+          <option>Autre</option>
+        </select>
+        <textarea placeholder="Décrivez brièvement votre situation et vos enjeux (facultatif)"></textarea>
+        <button class="contact-submit">Envoyer ma demande →</button>
+        <p style="font-size:11px;color:rgba(255,255,255,0.3);margin-top:-4px;">Vos données restent strictement confidentielles et ne sont jamais transmises à des tiers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Manager la Durabilité</div>
+  <div class="footer-note">Conseil Stratégique en Management de la Durabilité — Secteur Industriel</div>
+</footer>
+
+<script>
+  // ─── Scroll Reveal ────────────────────────────────
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+
+  // ─── Diagnostic Tool ─────────────────────────────
+  var DS = { size: null, sector: null, certs: [] };
+  var SLBL = { tpe:'TPE', pme:'PME', eti:'ETI', ge:'Grande entreprise' };
+  var SECT = { industrie_lourde:'Industrie lourde', agroalimentaire:'Agroalimentaire', chimie:'Chimie / Pharma', automobile:'Automobile', btp:'BTP / Construction', textile:'Textile / Mode', energie:'Énergie / Utilities', logistique:'Logistique / Transport', high_tech:'High-tech / Électronique' };
+
+  function pickSize(v, btn) {
+    DS.size = v;
+    document.querySelectorAll('#ts1 .opt-btn-t').forEach(function(b){ b.classList.remove('sel'); });
+    btn.classList.add('sel');
+    setTimeout(function(){
+      document.getElementById('ts1').classList.add('step-dim');
+      var s2 = document.getElementById('ts2');
+      s2.classList.remove('step-hidden');
+      document.getElementById('prog').style.width = '33%';
+    }, 200);
+  }
+
+  function pickSector(v, btn) {
+    DS.sector = v;
+    document.querySelectorAll('#ts2 .opt-btn-t').forEach(function(b){ b.classList.remove('sel'); });
+    btn.classList.add('sel');
+    setTimeout(function(){
+      document.getElementById('ts2').classList.add('step-dim');
+      var s3 = document.getElementById('ts3');
+      s3.classList.remove('step-hidden');
+      document.getElementById('prog').style.width = '66%';
+    }, 200);
+  }
+
+  function toggleC(btn, v) {
+    if (v === 'aucune') {
+      DS.certs = ['aucune'];
+      document.querySelectorAll('.cert-btn-t').forEach(function(b){ b.classList.remove('sel'); });
+      btn.classList.add('sel');
+      return;
+    }
+    var i = DS.certs.indexOf('aucune');
+    if (i > -1) DS.certs.splice(i, 1);
+    document.querySelectorAll('.cert-btn-t').forEach(function(b){ if(b.textContent.trim()==='Aucune certification') b.classList.remove('sel'); });
+    var j = DS.certs.indexOf(v);
+    if (j > -1) { DS.certs.splice(j,1); btn.classList.remove('sel'); }
+    else { DS.certs.push(v); btn.classList.add('sel'); }
+  }
+
+  function has(c) { return DS.certs.indexOf(c) > -1; }
+
+  function computeAxes() {
+    var axes = [];
+    var s = DS.size, sec = DS.sector;
+    axes.push({ p:'priority', n:'Stratégie ESG & Matérialité', d:'Définir les enjeux ESG matériels (double matérialité CSRD), fixer des objectifs mesurables et les intégrer à la stratégie de direction.' });
+    if (s==='ge'||s==='eti') {
+      axes.push({ p:'priority', n:'Reporting CSRD & Taxonomie verte', d:'Mise en conformité avec la directive CSRD et la taxonomie européenne. Publication d\'un rapport de durabilité certifiable.' });
+      axes.push({ p:'priority', n:'Gouvernance durabilité (Comité ESG)', d:'Structurer un comité ESG au CA, désigner un responsable durabilité (CSO) et intégrer les KPIs ESG au reporting financier.' });
+    }
+    if (s==='pme') axes.push({ p:'priority', n:'Anticipation CSRD — Cascade fournisseurs', d:'Vos donneurs d\'ordre vous demanderont bientôt de renseigner leurs indicateurs ESG. Préparez vos données dès maintenant.' });
+    if (s==='tpe') axes.push({ p:'important', n:'Primo-diagnostic durabilité', d:'Réaliser un premier bilan (énergie, déchets, RH) et identifier 3 à 5 actions prioritaires à fort effet de levier.' });
+    if (sec==='industrie_lourde'||sec==='chimie'||sec==='automobile') {
+      axes.push({ p:'priority', n:'Décarbonation industrielle (Scopes 1, 2, 3)', d:'Mesurer et réduire vos émissions GES. Définir une trajectoire Net Zéro crédible et alignée SBTi.' });
+      axes.push({ p:'priority', n:'Déchets & Économie circulaire', d:'Réduire les déchets à la source, optimiser les flux de matières, identifier les opportunités de valorisation.' });
+    }
+    if (sec==='agroalimentaire'||sec==='textile') {
+      axes.push({ p:'priority', n:'Traçabilité & durabilité de la chaîne d\'approvisionnement', d:'Auditer et sécuriser vos fournisseurs ESG. Conformité au devoir de vigilance et aux exigences EUDR.' });
+      axes.push({ p:'important', n:'Biodiversité & usage des terres', d:'Évaluer l\'impact sur la biodiversité et les sols. Réglementation EUDR (déforestation) et TNFD.' });
+    }
+    if (sec==='energie') {
+      axes.push({ p:'priority', n:'Transition vers les énergies renouvelables', d:'Audit du mix énergétique, plan de basculement ENR, autoconsommation et contrats PPA.' });
+      axes.push({ p:'important', n:'Just transition & acceptabilité sociale', d:'Accompagnement des salariés, dialogue territorial et anticipation des impacts sociaux.' });
+    }
+    if (sec==='btp') {
+      axes.push({ p:'priority', n:'Bâtiments bas-carbone & RE2020', d:'Réduire l\'empreinte des constructions et chantiers, intégrer des matériaux biosourcés, accompagner la rénovation.' });
+      axes.push({ p:'important', n:'ZAN & gestion de l\'eau', d:'Intégrer la Zéro Artificialisation Nette et les trames vertes dans les projets. Gestion des eaux pluviales.' });
+    }
+    if (sec==='logistique') {
+      axes.push({ p:'priority', n:'Décarbonation de la flotte', d:'Plan de transition vers des véhicules bas-carbone (électrique, hydrogène, bioGNV), optimisation des tournées.' });
+      axes.push({ p:'important', n:'ZFE & logistique urbaine', d:'Adaptation aux Zones à Faibles Émissions et réduction des nuisances en milieu urbain.' });
+    }
+    if (sec==='high_tech') {
+      axes.push({ p:'priority', n:'Green IT & écoconception numérique', d:'Mesurer et réduire l\'empreinte carbone des services numériques. Allonger la durée de vie des équipements.' });
+      axes.push({ p:'important', n:'Minerais critiques & chaîne de responsabilité', d:'Traçabilité des minerais (cobalt, lithium, terres rares). Conformité OCDE et réglementations sur les conflits.' });
+    }
+    if (!has('iso14001')&&!has('bcorp')&&!has('rse_label')) axes.push({ p:'important', n:'Système de management environnemental (ISO 14001)', d:'Mettre en place un SME structuré pour piloter vos impacts, réduire les risques et renforcer la crédibilité client.' });
+    if (!has('bilan_carbone')&&!has('iso50001')) axes.push({ p:'important', n:'Bilan carbone & efficacité énergétique', d:'Réaliser un bilan GES complet (scopes 1, 2, 3) et identifier les leviers d\'efficacité énergétique.' });
+    if (has('iso14001')||has('iso9001')) axes.push({ p:'optionnel', n:'Intégration des systèmes de management (IMS)', d:'Fusionner vos certifications ISO existantes pour gagner en efficacité et réduire les coûts d\'audit.' });
+    if (!has('bcorp')&&(s==='pme'||s==='eti')) axes.push({ p:'optionnel', n:'Label & communication durabilité', d:'Valoriser vos engagements via des labels reconnus (B Corp, Lucie 26000). Fort impact sur l\'image et les AO.' });
+    if (has('bcorp')||has('rse_label')) axes.push({ p:'optionnel', n:'Amélioration continue & score B Corp', d:'Amélioration de votre score et alignement sur les nouvelles exigences (SBTi, CSRD, TNFD).' });
+    axes.push({ p:'important', n:'Culture durabilité & formation des équipes', d:'Embarquer les collaborateurs, former les managers et créer une culture interne ancrée sur les enjeux ESG.' });
+    return axes;
+  }
+
+  function computePrice() {
+    var r = { tpe:[4000,8000], pme:[9000,20000], eti:[22000,50000], ge:[55000,120000] }[DS.size];
+    var disc = DS.certs.filter(function(c){ return c!=='aucune'; }).length;
+    var lo = Math.round(r[0]*(1-disc*0.05));
+    var hi = Math.round(r[1]*(1-disc*0.05));
+    return {
+      lo: lo.toLocaleString('fr-FR')+'€',
+      hi: hi.toLocaleString('fr-FR')+'€',
+      duree: { tpe:'3–4 mois', pme:'4–6 mois', eti:'6–9 mois', ge:'9–12 mois' }[DS.size],
+      tjm: { tpe:'400–600', pme:'600–900', eti:'900–1 400', ge:'1 400–2 000' }[DS.size]
+    };
+  }
+
+  function axRow(a) {
+    var cls = a.p==='priority'?'badge-p':a.p==='important'?'badge-i':'badge-o';
+    var lbl = a.p==='priority'?'Prioritaire':a.p==='important'?'Important':'Complémentaire';
+    return '<div class="axis-row"><span class="axis-badge '+cls+'">'+lbl+'</span><div><div class="axis-name">'+a.n+'</div><div class="axis-desc">'+a.d+'</div></div></div>';
+  }
+
+  function showRes() {
+    if (!DS.certs.length) { alert('Merci de sélectionner au moins une option.'); return; }
+    document.getElementById('prog').style.width = '100%';
+    document.getElementById('ts3').classList.add('step-dim');
+    var axes = computeAxes();
+    var price = computePrice();
+    var certTxt = has('aucune') ? 'Aucune certification' : DS.certs.join(', ');
+    var prio = axes.filter(function(a){ return a.p==='priority'; });
+    var imp  = axes.filter(function(a){ return a.p==='important'; });
+    var opt  = axes.filter(function(a){ return a.p==='optionnel'; });
+
+    var html = '<div class="summary-line"><span class="sum-pill">'+SLBL[DS.size]+'</span><span class="sum-pill">'+SECT[DS.sector]+'</span><span class="sum-pill">'+certTxt+'</span></div>';
+
+    if (prio.length) html += '<div class="res-section"><div class="res-section-label">Axes prioritaires</div>' + prio.map(axRow).join('') + '</div>';
+    if (imp.length)  html += '<div class="res-section"><div class="res-section-label">Axes importants</div>'   + imp.map(axRow).join('')  + '</div>';
+    if (opt.length)  html += '<div class="res-section"><div class="res-section-label">Axes complémentaires</div>' + opt.map(axRow).join('') + '</div>';
+
+    html += '<div class="res-section"><div class="res-section-label">Estimation tarifaire indicative</div>'
+      + '<div class="price-row">'
+      + '<div class="price-box"><div class="price-lbl">Budget minimum</div><div class="price-figure">'+price.lo+'</div><div class="price-sub">estimation basse HT</div></div>'
+      + '<div class="price-box"><div class="price-lbl">Budget maximum</div><div class="price-figure">'+price.hi+'</div><div class="price-sub">estimation haute HT</div></div>'
+      + '<div class="price-box"><div class="price-lbl">Durée estimée</div><div class="price-figure">'+price.duree+'</div><div class="price-sub">accompagnement complet</div></div>'
+      + '<div class="price-box"><div class="price-lbl">TJM consultant</div><div class="price-figure">'+price.tjm+'€</div><div class="price-sub">par jour travaillé</div></div>'
+      + '</div>'
+      + '<p style="font-size:11px;color:var(--muted);margin-top:12px;font-style:italic;">Remise de 5% appliquée par certification déjà obtenue. Devis personnalisé sur demande.</p>'
+      + '</div>';
+
+    html += '<div style="margin-top:24px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;">'
+      + '<a href="#contact" class="btn-primary" style="font-size:13px;padding:10px 22px;">Demander un devis personnalisé →</a>'
+      + '<button class="reset-link" onclick="resetTool()">↺ Recommencer une simulation</button>'
+      + '</div>';
+
+    var el = document.getElementById('tres');
+    el.innerHTML = html;
+    el.style.display = 'block';
+  }
+
+  function resetTool() {
+    DS = { size:null, sector:null, certs:[] };
+    ['ts1','ts2','ts3'].forEach(function(id){
+      var el = document.getElementById(id);
+      el.classList.remove('step-dim');
+      if (id!=='ts1') el.classList.add('step-hidden');
+    });
+    document.querySelectorAll('.opt-btn-t,.cert-btn-t').forEach(function(b){ b.classList.remove('sel'); });
+    document.getElementById('tres').style.display = 'none';
+    document.getElementById('prog').style.width = '0%';
+  }
+</script>
+</body>
+</html>
